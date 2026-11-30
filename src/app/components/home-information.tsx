@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { useTranslations } from "next-intl";
 import {
   InformationHome,
   sliderHome,
@@ -22,6 +23,7 @@ interface Props {
 }
 
 export function HomeInformation(props: Props) {
+  const t = useTranslations();
   const {
     description,
     team_section,
@@ -83,6 +85,7 @@ export function HomeInformation(props: Props) {
           <GalleryImagesScroll
             imageClassName="h-[422px] lg:h-[575px]"
             images={carousel_images}
+            altBase={t("home.gallery_alt")}
           />
         )}
       </section>

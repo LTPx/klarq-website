@@ -36,6 +36,7 @@ function DecorProjects(props: Props) {
         animationType="fade-left"
         stagger={false}
         images={images}
+        altBase={title}
       />
       <div className="grid gap-[22px] lg:gap-[0px] grid-cols-1 lg:grid-cols-2 pt-[10px] lg:pt-[25px]">
         <div className="flex pr-[15px] lg:pr-[0px] flex-col lg:justify-start justify-between flex-row">

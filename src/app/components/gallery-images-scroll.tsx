@@ -15,6 +15,9 @@ interface Props {
   stagger?: boolean;
   baseDelay?: number;
   aosDuration?: number;
+  // Used when WordPress has no alt text for an image, so the photos never
+  // render with an empty alt.
+  altBase?: string;
 }
 
 function GalleryImagesScroll({
@@ -24,6 +27,7 @@ function GalleryImagesScroll({
   stagger = true,
   baseDelay = 400,
   aosDuration = 800,
+  altBase,
 }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -156,7 +160,12 @@ function GalleryImagesScroll({
             <Image
               key={index}
               src={src.url}
-              alt={src.alt ?? `image-${originalIndex}`}
+              alt={
+                src.alt ||
+                (altBase
+                  ? `${altBase} (${originalIndex + 1})`
+                  : `image-${originalIndex}`)
+              }
               width={src.width}
               height={src.height}
               quality={90}

@@ -85,10 +85,50 @@ const ORGANIZATION_SCHEMA = {
         { "@type": "AdministrativeArea", name: "Mallorca" },
         { "@type": "AdministrativeArea", name: "Balearic Islands" },
       ],
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 38.91023,
+        longitude: 1.42325,
+      },
+      founder: [
+        { "@id": "https://klarq.eu/#lluis-oliva" },
+        { "@id": "https://klarq.eu/#kimberley-diaz" },
+      ],
       sameAs: [
         "https://www.instagram.com/klarq.architecture/",
         "https://www.instagram.com/klarq.decor/",
         "https://www.instagram.com/klarq.development/",
+        "https://white-ibiza.com/living/klarq/",
+      ],
+    },
+    {
+      "@type": "Person",
+      "@id": "https://klarq.eu/#lluis-oliva",
+      name: "Lluís Oliva Munar",
+      jobTitle: "Architect, co-founder of KLARQ",
+      worksFor: { "@id": "https://klarq.eu/#organization" },
+      memberOf: {
+        "@type": "Organization",
+        name: "Col·legi Oficial d'Arquitectes de les Illes Balears (COAIB), Ibiza and Formentera",
+      },
+      knowsAbout: [
+        "Passivhaus",
+        "Bioclimatic design",
+        "Vernacular Ibizan architecture",
+        "Urban planning and housing",
+      ],
+    },
+    {
+      "@type": "Person",
+      "@id": "https://klarq.eu/#kimberley-diaz",
+      name: "Kimberley Díaz",
+      jobTitle: "Architect and interior designer, co-founder of KLARQ",
+      worksFor: { "@id": "https://klarq.eu/#organization" },
+      knowsAbout: [
+        "Interior design",
+        "Mediterranean design",
+        "Natural materials",
+        "Bespoke kitchens and furniture",
       ],
     },
     {

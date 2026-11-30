@@ -144,3 +144,28 @@ export async function getProjectChildBySlug(
     throw new Error("No se pudo obtener la página hija.");
   }
 }
+
+// Real "last modified" dates for every WordPress page, keyed like
+// "es/architecture/ca-na-lola" (locale + path under the language parent).
+// The custom endpoints used for page content don't expose `modified`, only
+// the standard REST route does, so the sitemap reads it from here.
+export async function getPageModifiedDates(): Promise<Map<string, Date>> {
+  const dates = new Map<string, Date>();
+  try {
+    const response = await fetch(
+      `${WORDPRESS_API_URL}/wp/v2/pages?per_page=100&_fields=link,modified`,
+      { next: { revalidate: 60 } }
+    );
+    if (!response.ok) throw new Error("Error al obtener las fechas de páginas.");
+    const pages: { link: string; modified: string }[] = await response.json();
+    for (const page of pages) {
+      const match = page.link.match(/\/(spanish-pages|english-pages)\/(.+?)\/?$/);
+      if (!match) continue;
+      const locale = match[1] === "spanish-pages" ? "es" : "en";
+      dates.set(`${locale}/${match[2]}`, new Date(page.modified));
+    }
+  } catch (error) {
+    console.error(error);
+  }
+  return dates;
+}
